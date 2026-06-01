@@ -1,0 +1,74 @@
+============================================================
+EDA SUMMARY — Global Health Statistics
+============================================================
+
+Dataset shape   : (187, 38)
+Countries       : 187
+Continents      : 7
+
+Key Statistics:
+----------------------------------------
+       Life_Expectancy  GDP_Per_Capita  Birth_Rate  Infant_Mortality  Physicians_Per_Thousand  Fertility_Rate  CO2_Emissions
+count           187.00          187.00      187.00            186.00                   185.00          187.00         186.00
+mean             72.28        14849.06       20.36             21.54                     1.81            2.71      179708.48
+std               7.48        22356.86        9.90             19.61                     1.66            1.28      843107.80
+min              52.80          261.25        6.40              1.40                     0.01            0.98          51.00
+25%              67.00         1863.69       11.45              6.10                     0.31            1.71        2568.75
+50%              73.20         5955.11       18.07             14.00                     1.41            2.25       12798.00
+75%              77.50        17339.09       28.89             32.85                     2.89            3.60       64738.75
+max              85.40       172357.47       46.08             84.50                     8.42            6.91     9893038.00
+
+Missing Values:
+----------------------------------------
+Minimum_Wage                     39
+Tax_Revenue_Pct                  19
+Armed_Forces_Size                16
+Gasoline_Price                   14
+Currency_Code                    13
+Unemployment_Rate                11
+Labor_Force_Participation        11
+CPI                               9
+CPI_Change_Pct                    8
+Maternal_Mortality_Ratio          6
+Official_Language                 5
+Tertiary_Education_Enrollment     4
+OOP_Health_Expenditure            4
+Total_Tax_Rate                    4
+Abbreviation                      3
+Largest_City                      3
+Capital_City                      2
+Physicians_Per_Thousand           2
+CO2_Emissions                     1
+Latitude                          1
+Longitude                         1
+Agricultural_Land_Pct             1
+Primary_Education_Enrollment      1
+Forested_Area_Pct                 1
+Infant_Mortality                  1
+
+Top 5 by Life Expectancy:
+----------------------------------------
+    Country  Life_Expectancy  GDP_Per_Capita
+ San Marino             85.4    48373.627702
+      Japan             84.2    40259.112031
+Switzerland             83.6    81993.727149
+      Spain             83.3    29613.671138
+  Singapore             83.1    65233.282439
+
+Bottom 5 by Life Expectancy:
+----------------------------------------
+                 Country  Life_Expectancy  GDP_Per_Capita
+Central African Republic             52.8      467.907441
+                 Lesotho             53.7     1157.535165
+                    Chad             54.0      709.540310
+                 Nigeria             54.3     2229.858696
+            Sierra Leone             54.3      504.462543
+
+Top 5 by GDP per Capita:
+----------------------------------------
+            Country  GDP_Per_Capita  Life_Expectancy
+      Liechtenstein   172357.472290             83.0
+         Luxembourg   110172.373141             82.1
+        Switzerland    81993.727149             83.6
+Republic of Ireland    77629.988991             82.3
+             Norway    75419.634869             82.8

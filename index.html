@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Global Insights &amp; Statistics Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson@3/dist/topojson.min.js"></script>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════ SIDEBAR ═════════════-->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-hex">⬡</div>
+    <div>
+      <div class="logo-title">GLOBALVIZ</div>
+      <div class="logo-sub">DSC327 · BDS 6</div>
+    </div>
+  </div>
+
+  <div class="nav-group-label">OVERVIEW</div>
+  <nav>
+    <a class="nav-item active" href="#hero" data-target="hero">
+      <span class="nav-icon">◈</span>Dashboard
+    </a>
+  </nav>
+
+  <div class="nav-group-label">GEOGRAPHY</div>
+  <nav>
+    <a class="nav-item" href="#choropleth" data-target="choropleth">
+      <span class="nav-icon">◉</span>Life Expectancy Map
+    </a>
+    <a class="nav-item" href="#treemap" data-target="treemap">
+      <span class="nav-icon">◫</span>Population Treemap
+    </a>
+  </nav>
+
+  <div class="nav-group-label">ECONOMICS</div>
+  <nav>
+    <a class="nav-item" href="#gdpbar" data-target="gdpbar">
+      <span class="nav-icon">▐</span>GDP Rankings
+    </a>
+    <a class="nav-item" href="#bubble" data-target="bubble">
+      <span class="nav-icon">◎</span>GDP vs Life Exp.
+    </a>
+    <a class="nav-item" href="#urban" data-target="urban">
+      <span class="nav-icon">◇</span>Urbanization &amp; Wealth
+    </a>
+  </nav>
+
+  <div class="nav-group-label">HEALTH</div>
+  <nav>
+    <a class="nav-item" href="#scatter-birth" data-target="scatter-birth">
+      <span class="nav-icon">✦</span>Birth &amp; Mortality
+    </a>
+    <a class="nav-item" href="#physicians" data-target="physicians">
+      <span class="nav-icon">＋</span>Healthcare Access
+    </a>
+    <a class="nav-item" href="#histogram" data-target="histogram">
+      <span class="nav-icon">▦</span>Life Exp. Distribution
+    </a>
+    <a class="nav-item" href="#fertility" data-target="fertility">
+      <span class="nav-icon">◆</span>Fertility by Continent
+    </a>
+  </nav>
+
+  <div class="nav-group-label">SOCIETY</div>
+  <nav>
+    <a class="nav-item" href="#co2" data-target="co2">
+      <span class="nav-icon">▲</span>CO₂ Emissions
+    </a>
+    <a class="nav-item" href="#unemployment" data-target="unemployment">
+      <span class="nav-icon">⬤</span>Unemployment
+    </a>
+    <a class="nav-item" href="#education" data-target="education">
+      <span class="nav-icon">◰</span>Education Enrollment
+    </a>
+  </nav>
+
+  <div class="nav-group-label">ANALYSIS</div>
+  <nav>
+    <a class="nav-item" href="#heatmap" data-target="heatmap">
+      <span class="nav-icon">▣</span>Correlation Heatmap
+    </a>
+    <a class="nav-item" href="#parallel" data-target="parallel">
+      <span class="nav-icon">⫿</span>Parallel Coordinates
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">Global Indicators Stats · 2023</div>
+</aside>
+
+<!-- ═══════════════════════════════════════════════════ MAIN ════════════════-->
+<main class="main">
+
+  <!-- ── HERO ──────────────────────────────────────────────────────────────-->
+  <section id="hero" class="hero-section">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">DATA VISUALIZATION</div>
+      <h1 class="hero-title">Global Indicators<br/><span class="accent-text">Statistics</span> Dashboard 2023</h1>
+      <p class="hero-desc">Exploring health, economic, and social indicators across nations through interactive D3.js visualizations. Dataset: World Data 2023 · Kaggle.</p>
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="stat-countries">—</div>
+          <div class="stat-label">Countries</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-life-exp">—</div>
+          <div class="stat-label">Avg Life Expectancy</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-gdp">—</div>
+          <div class="stat-label">Median GDP/Capita</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-pop">—</div>
+          <div class="stat-label">Total Population</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-infant">—</div>
+          <div class="stat-label">Avg Infant Mortality</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-physicians">—</div>
+          <div class="stat-label">Avg Physicians/1000</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CHART 01 – CHOROPLETH ──────────────────────────────────────────────-->
+  <section id="choropleth" class="chart-section">
+    <div class="section-header">
+      <span class="chart-tag">CHART 01</span>
+      <h2 class="section-title">Global Life Expectancy</h2>
+      <p class="section-desc">Choropleth map showing life expectancy by country. Hover for details. Use scroll to zoom, drag to pan.</p>
+    </div>
+    <div class="chart-card full-width">
+      <div class="chart-controls" id="choropleth-controls">
+        <label class="ctrl-label">Metric:
+          <select class="ctrl-select" id="choropleth-metric">
+            <option value="Life_Expectancy">Life Expectancy</option>
+            <option value="GDP_Per_Capita">GDP per Capita</option>
+            <option value="Infant_Mortality">Infant Mortality</option>
+            <option value="Physicians_Per_Thousand">Physicians per 1000</option>
+            <option value="Birth_Rate">Birth Rate</option>
+            <option value="Fertility_Rate">Fertility Rate</option>
+          </select>
+        </label>
+        <button class="ctrl-btn" id="choropleth-reset">Reset View</button>
+      </div>
+      <div id="choropleth-container" class="chart-container" style="height:520px"></div>
+    </div>
+  </section>
+
+  <!-- ── CHART 02 – TREEMAP ────────────────────────────────────────────────-->
+  <section id="treemap" class="chart-section">
+    <div class="section-header">
+      <span class="chart-tag">CHART 02</span>
+      <h2 class="section-title">World Population Treemap</h2>
+      <p class="section-desc">Area represents population. Color shows life expectancy. Click a continent to zoom in.</p>
+    </div>
+    <div class="chart-card full-width">
+      <div class="chart-controls">
+        <button class="ctrl-btn" id="treemap-back" style="display:none">← Back to All</button>
+        <span class="ctrl-info" id="treemap-breadcrumb">All Continents</span>
+      </div>
+      <div id="treemap-container" class="chart-container" style="height:520px"></div>
+    </div>
+  </section>
+
+  <!-- ── CHART 03 – GDP BAR ─────────────────────────────────────────────────-->
+  <section id="gdpbar" class="chart-section">
+    <div class="section-header">
+      <span class="chart-tag">CHART 03</span>
+      <h2 class="section-title">GDP Rankings</h2>
+      <p class="section-desc">Top countries by total GDP. Bars animate on load. Hover to see exact values and GDP per capita.</p>
+    </div>
+    <div class="chart-card">
+      <div class="chart-controls">
+        <label class="ctrl-label">Show:
+          <select class="ctrl-select" id="gdpbar-n">
+            <option value="15">Top 15</option>
+            <option value="20" selected>Top 20</option>
+            <option value="25">Top 25</option>
+          </select>
+        </label>
+        <label class="ctrl-label">Metric:
+          <select class="ctrl-select" id="gdpbar-metric">
+            <option value="GDP">Total GDP</option>
+            <option value="GDP_Per_Capita">GDP per Capita</option>
+          </select>
+        </label>
+      </div>
+      <div id="gdpbar-container" class="chart-container" style="height:580px"></div>
+    </div>
+  </section>
+
+  <!-- ── CHART 04 – BUBBLE ─────────────────────────────────────────────────-->
+  <section id="bubble" class="chart-section">
+    <div class="section-header">
+      <span class="chart-tag">CHART 04</span>
+      <h2 class="section-title">GDP per Capita vs Life Expectancy</h2>
+      <p class="section-desc">Each bubble is a country. Size = population. Color = continent. X-axis is logarithmic. Hover for detail.</p>
+    </div>
+    <div class="chart-card">
+      <div class="chart-controls">
+        <label class="ctrl-label">Highlight:
+          <select class="ctrl-select" id="bubble-continent">
+            <option value="all">All Continents</option>
+            <option value="Africa">Africa</option>
+            <option value="Asia">Asia</option>
+            <option value="Europe">Europe</option>
+            <option value="North America">North America</option>
+            <option value="South America">South America</option>
+            <option value="Oceania">Oceania</option>
+          </select>
+        </label>
+      </div>
+      <div id="bubble-container" class="chart-container" style="height:550px"></div>
+    </div>
+  </section>
+
+  <!-- ── CHART 05 – URBAN SCATTER ──────────────────────────────────────────-->
+  <section id="urban" class="chart-section">
+    <div class="section-header">
+      <span class="chart-tag">CHART 05</span>
+      <h2 class="section-title">Urbanization &amp; Wealth</h2>
+      <p class="section-desc">Urban population percentage vs GDP per capita. See how urbanization correlates with economic development.</p>
+    </div>
+    <div class="chart-card">
+      <div id="urban-container" class="chart-container" style="height:520px"></div>
+    </div>
+  </section>
+
+  <!-- ── CHART 06 – BIRTH/MORTALITY SCATTER ────────────────────────────────-->
+  <section id="scatter-birth" class="chart-section">
+    <div class="section-header">
+      <span class="chart-tag">CHART 06</span>
+      <h2 class="section-title">Birth Rate vs Infant Mortality</h2>
+      <p class="section-desc">Strong correlation between birth rate and infant mortality. Color encodes life expectancy. Hover to identify countries.</p>
+    </div>
+    <div class="chart-card">
+      <div id="scatter-birth-container" class="chart-container" style="height:520px"></div>
+    </div>
+  </section>
+
+  <!-- ── CHART 07 – PHYSICIANS SCATTER ─────────────────────────────────────-->
+  <section id="physicians" class="chart-section">
+    <div class="section-header">
+      <span class="chart-tag">CHART 07</span>
+      <h2 class="section-title">Healthcare Access &amp; Life Expectancy</h2>
+      <p class="section-desc">Physicians per 1,000 people vs life expectancy. Color = GDP per capita. Shows the healthcare-longevity link.</p>
+    </div>
+    <div class="chart-card">
+      <div id="physicians-container" class="chart-container" style="height:520px"></div>
+    </div>
+  </section>
+
+  <!-- ── CHART 08 – HISTOGRAM ──────────────────────────────────────────────-->
+  <section id="histogram" class="chart-section">
+    <div class="section-header">
+      <span class="chart-tag">CHART 08</span>
+      <h2 class="section-title">Life Expectancy Distribution</h2>
+      <p class="section-desc">Histogram with KDE overlay. Mean and median markers shown. Filter by continent.</p>
+    </div>
+    <div class="chart-card">
+      <div class="chart-controls">
+        <label class="ctrl-label">Filter:
+          <select class="ctrl-select" id="histogram-continent">
+            <option value="all">All Continents</option>
+            <option value="Africa">Africa</option>
+            <option value="Asia">Asia</option>
+            <option value="Europe">Europe</option>
+            <option value="North America">North America</option>
+            <option value="South America">South America</option>
+            <option value="Oceania">Oceania</option>
+          </select>
+        </label>
+      </div>
+      <div id="histogram-container" class="chart-container" style="height:480px"></div>
+    </div>
+  </section>
+
+  <!-- ── CHART 09 – FERTILITY ──────────────────────────────────────────────-->
+  <section id="fertility" class="chart-section">
+    <div class="section-header">
+      <span class="chart-tag">CHART 09</span>
+      <h2 class="section-title">Fertility Rate by Continent</h2>
+      <p class="section-desc">Strip plot showing each country's fertility rate grouped by continent. Color = life expectancy.</p>
+    </div>
+    <div class="chart-card">
+      <div id="fertility-container" class="chart-container" style="height:480px"></div>
+    </div>
+  </section>
+
+  <!-- ── CHART 10 – CO2 BAR ────────────────────────────────────────────────-->
+  <section id="co2" class="chart-section">
+    <div class="section-header">
+      <span class="chart-tag">CHART 10</span>
+      <h2 class="section-title">Top CO₂ Emitters</h2>
+      <p class="section-desc">Countries ranked by total CO₂ emissions. Toggle between total emissions and per-capita. Hover for details.</p>
+    </div>
+    <div class="chart-card">
+      <div class="chart-controls">
+        <label class="ctrl-label">Metric:
+          <select class="ctrl-select" id="co2-metric">
+            <option value="CO2_Emissions">Total Emissions</option>
+            <option value="co2_per_capita">Per Capita</option>
+          </select>
+        </label>
+        <label class="ctrl-label">Show:
+          <select class="ctrl-select" id="co2-n">
+            <option value="15">Top 15</option>
+            <option value="20" selected>Top 20</option>
+          </select>
+        </label>
+      </div>
+      <div id="co2-container" class="chart-container" style="height:580px"></div>
+    </div>
+  </section>
+
+  <!-- ── CHART 11 – UNEMPLOYMENT LOLLIPOP ──────────────────────────────────-->
+  <section id="unemployment" class="chart-section">
+    <div class="section-header">
+      <span class="chart-tag">CHART 11</span>
+      <h2 class="section-title">Unemployment Rates</h2>
+      <p class="section-desc">Lollipop chart of countries with highest unemployment. Hover to see country details.</p>
+    </div>
+    <div class="chart-card">
+      <div id="unemployment-container" class="chart-container" style="height:560px"></div>
+    </div>
+  </section>
+
+  <!-- ── CHART 12 – EDUCATION ──────────────────────────────────────────────-->
+  <section id="education" class="chart-section">
+    <div class="section-header">
+      <span class="chart-tag">CHART 12</span>
+      <h2 class="section-title">Education Enrollment</h2>
+      <p class="section-desc">Grouped bar chart: primary vs tertiary education enrollment rates. Top 20 countries shown.</p>
+    </div>
+    <div class="chart-card full-width">
+      <div id="education-container" class="chart-container" style="height:520px"></div>
+    </div>
+  </section>
+
+  <!-- ── CHART 13 – CORRELATION HEATMAP ────────────────────────────────────-->
+  <section id="heatmap" class="chart-section">
+    <div class="section-header">
+      <span class="chart-tag">CHART 13</span>
+      <h2 class="section-title">Correlation Heatmap</h2>
+      <p class="section-desc">Pearson correlations between key health and economic indicators. Hover a cell to see the exact value.</p>
+    </div>
+    <div class="chart-card">
+      <div id="heatmap-container" class="chart-container" style="height:560px"></div>
+    </div>
+  </section>
+
+  <!-- ── CHART 14 – PARALLEL COORDINATES ───────────────────────────────────-->
+  <section id="parallel" class="chart-section">
+    <div class="section-header">
+      <span class="chart-tag">CHART 14</span>
+      <h2 class="section-title">Parallel Coordinates</h2>
+      <p class="section-desc">Multi-dimensional view across 6 key indicators. Each line is a country, colored by continent. Drag axes to reorder. Brush an axis to filter.</p>
+    </div>
+    <div class="chart-card full-width">
+      <div class="chart-controls">
+        <label class="ctrl-label">Color by:
+          <select class="ctrl-select" id="parallel-color">
+            <option value="Continent">Continent</option>
+            <option value="Life_Expectancy">Life Expectancy</option>
+          </select>
+        </label>
+      </div>
+      <div id="parallel-container" class="chart-container" style="height:560px"></div>
+    </div>
+  </section>
+
+  <footer class="dashboard-footer">
+    <span>Global Insights · Kaggle 2023 Dataset </span>
+    <span>Tehreem Javed (FA23-BDS-041) · Harram Mansoor Khan (FA23-BDS-014)</span>
+  </footer>
+
+</main><!-- /main -->
+
+<!-- ═══════════════════════════════════════════════ SHARED TOOLTIP ══════════-->
+<div id="tooltip" class="tooltip"></div>
+
+<!-- ═══════════════════════════════════════════════ DATA + SCRIPTS ══════════-->
+<!-- data/data.js is generated by preprocessing.py -->
+<script src="data/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/chart1_choropleth.js"></script>
+<script src="js/chart2_bubble.js"></script>
+<script src="js/chart3_gdpbar.js"></script>
+<script src="js/chart4_scatter_birth.js"></script>
+<script src="js/chart5_heatmap.js"></script>
+<script src="js/chart6_histogram.js"></script>
+<script src="js/chart7_treemap.js"></script>
+<script src="js/chart8_physicians.js"></script>
+<script src="js/chart9_co2.js"></script>
+<script src="js/chart10_urban.js"></script>
+<script src="js/chart11_unemployment.js"></script>
+<script src="js/chart12_education.js"></script>
+<script src="js/chart13_fertility.js"></script>
+<script src="js/chart14_parallel.js"></script>
+</body>
+</html>
