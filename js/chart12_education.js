@@ -10,7 +10,7 @@
     const CID = 'education-container';
     clearContainer(CID);
     const { w, h } = getContainerDims(CID, 520);
-    const M = { top: 30, right: 180, bottom: 80, left: 60 };
+    const M = { top: 30, right: 180, bottom: 120, left: 60 };
     const W = w - M.left - M.right;
     const H = h - M.top - M.bottom;
 

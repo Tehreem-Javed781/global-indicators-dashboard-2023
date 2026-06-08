@@ -10,8 +10,8 @@
     clearContainer(CID);
     const { w, h } = getContainerDims(CID, 580);
 
-    const metric = document.getElementById('co2-metric')?.value || 'CO2_Emissions';
-    const n      = +(document.getElementById('co2-n')?.value || 20);
+    const metric    = document.getElementById('co2-metric')?.value || 'CO2_Emissions';
+    const continent = document.getElementById('co2-continent')?.value || 'all';
 
     // Add per-capita if not already done
     data.forEach(d => {
@@ -28,8 +28,12 @@
 
     const sorted = data
       .filter(d => d[metric] != null && d[metric] > 0)
+      .filter(d => continent === 'all' || d.Continent === continent)
       .sort((a, b) => b[metric] - a[metric])
-      .slice(0, n);
+      .slice(0, 20);
+
+    const n = sorted.length;
+    if (!n) return;
 
     const M = { top: 20, right: 120, bottom: 42, left: 160 };
     const W = w - M.left - M.right;
@@ -101,7 +105,6 @@
       .attr('x', d => xScale(d[metric]) + 5)
       .attr('fill', '#bbb')
       .text(d => meta.fmt(d[metric]));
-
 
     // Tooltip
     bars.on('mousemove', function (event, d) {

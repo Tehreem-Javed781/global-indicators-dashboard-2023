@@ -9,6 +9,7 @@
   /* Country name synonyms (GeoJSON name → our dataset name) */
   const NAME_MAP = {
     'United States of America': 'United States',
+    'USA': 'United States',    
     'Democratic Republic of the Congo': 'Democratic Republic of the Congo',
     'Republic of Congo': 'Congo',
     'Viet Nam': 'Vietnam',
@@ -32,6 +33,11 @@
     'Congo': 'Republic of the Congo',
     'Swaziland': 'Eswatini',
     'The Gambia': 'Gambia',
+    'England': 'United Kingdom',
+    'Greenland': 'Denmark',
+    'Scotland': 'United Kingdom',
+    'Wales': 'United Kingdom',
+    'Northern Ireland': 'United Kingdom',
   };
 
   const METRIC_META = {

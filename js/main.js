@@ -155,13 +155,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // ── CONTROLS WIRING ───────────────────────────────────────────────────────
   on('choropleth-metric',    'change', () => safeCall(draw.choropleth, data));
   on('choropleth-reset',     'click',  () => safeCall(draw.choropleth, data));
-  on('gdpbar-n',             'change', () => safeCall(draw.gdpBar,     data));
+  on('gdpbar-continent',     'change', () => safeCall(draw.gdpBar,     data));
   on('gdpbar-metric',        'change', () => safeCall(draw.gdpBar,     data));
   on('bubble-continent',     'change', () => safeCall(draw.bubble,     data));
   on('histogram-continent',  'change', () => safeCall(draw.histogram,  data));
   on('co2-metric',           'change', () => safeCall(draw.co2Bar,     data));
-  on('co2-n',                'change', () => safeCall(draw.co2Bar,     data));
-  on('parallel-color',       'change', () => safeCall(draw.parallel,   data));
+  on('co2-continent',        'change', () => safeCall(draw.co2Bar, data));
+  on('urban-continent', 'change', () => safeCall(draw.urbanScatter, data));
 
   function on(id, event, fn) {
     const el = document.getElementById(id);

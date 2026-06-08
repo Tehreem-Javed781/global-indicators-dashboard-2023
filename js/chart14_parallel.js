@@ -19,7 +19,7 @@
     const CID = 'parallel-container';
     clearContainer(CID);
     const { w, h } = getContainerDims(CID, 560);
-    const M = { top: 60, right: 30, bottom: 30, left: 40 };
+    const M = { top: 80, right: 160, bottom: 40, left: 60 };
     const W = w - M.left - M.right;
     const H = h - M.top - M.bottom;
 

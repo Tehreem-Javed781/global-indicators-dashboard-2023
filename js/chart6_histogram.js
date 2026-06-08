@@ -120,7 +120,6 @@
 
     [
       { v: mean,   color: COLORS.cyan,   label: `Mean: ${fmt.dec1(mean)} yrs` },
-      { v: median, color: COLORS.yellow, label: `Median: ${fmt.dec1(median)} yrs` },
     ].forEach(({ v, color, label }) => {
       g.append('line')
         .attr('x1', xScale(v)).attr('x2', xScale(v))

@@ -184,13 +184,17 @@
     </div>
     <div class="chart-card">
       <div class="chart-controls">
-        <label class="ctrl-label">Show:
-          <select class="ctrl-select" id="gdpbar-n">
-            <option value="15">Top 15</option>
-            <option value="20" selected>Top 20</option>
-            <option value="25">Top 25</option>
-          </select>
-        </label>
+        <label class="ctrl-label">Continent:
+            <select class="ctrl-select" id="gdpbar-continent">
+              <option value="all">All Continents</option>
+              <option value="Africa">Africa</option>
+              <option value="Asia">Asia</option>
+              <option value="Europe">Europe</option>
+              <option value="North America">North America</option>
+              <option value="South America">South America</option>
+              <option value="Oceania">Oceania</option>
+            </select>
+          </label>
         <label class="ctrl-label">Metric:
           <select class="ctrl-select" id="gdpbar-metric">
             <option value="GDP">Total GDP</option>
@@ -235,8 +239,21 @@
       <p class="section-desc">Urban population percentage vs GDP per capita. See how urbanization correlates with economic development.</p>
     </div>
     <div class="chart-card">
-      <div id="urban-container" class="chart-container" style="height:520px"></div>
-    </div>
+  <div class="chart-controls">
+    <label class="ctrl-label">Continent:
+      <select class="ctrl-select" id="urban-continent">
+        <option value="all">All Continents</option>
+        <option value="Africa">Africa</option>
+        <option value="Asia">Asia</option>
+        <option value="Europe">Europe</option>
+        <option value="North America">North America</option>
+        <option value="South America">South America</option>
+        <option value="Oceania">Oceania</option>
+      </select>
+    </label>
+  </div>
+  <div id="urban-container" class="chart-container" style="height:520px"></div>
+</div>
   </section>
 
   <!-- ── CHART 06 – BIRTH/MORTALITY SCATTER ────────────────────────────────-->
@@ -315,10 +332,15 @@
             <option value="co2_per_capita">Per Capita</option>
           </select>
         </label>
-        <label class="ctrl-label">Show:
-          <select class="ctrl-select" id="co2-n">
-            <option value="15">Top 15</option>
-            <option value="20" selected>Top 20</option>
+        <label class="ctrl-label">Continent:
+          <select class="ctrl-select" id="co2-continent">
+            <option value="all">All Continents</option>
+            <option value="Africa">Africa</option>
+            <option value="Asia">Asia</option>
+            <option value="Europe">Europe</option>
+            <option value="North America">North America</option>
+            <option value="South America">South America</option>
+            <option value="Oceania">Oceania</option>
           </select>
         </label>
       </div>
@@ -346,7 +368,7 @@
       <p class="section-desc">Grouped bar chart: primary vs tertiary education enrollment rates. Top 20 countries shown.</p>
     </div>
     <div class="chart-card full-width">
-      <div id="education-container" class="chart-container" style="height:520px"></div>
+      <div id="education-container" class="chart-container" style="height:650px"></div>
     </div>
   </section>
 
@@ -378,7 +400,7 @@
           </select>
         </label>
       </div>
-      <div id="parallel-container" class="chart-container" style="height:560px"></div>
+      <div id="parallel-container" class="chart-container" style="height:700px"></div>
     </div>
   </section>
 

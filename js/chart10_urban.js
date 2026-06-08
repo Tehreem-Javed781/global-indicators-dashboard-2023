@@ -14,9 +14,11 @@
     const W = w - M.left - M.right;
     const H = h - M.top - M.bottom;
 
+    const continent = document.getElementById('urban-continent')?.value || 'all';
     const clean = data.filter(d =>
       d.Urban_Population_Pct != null && d.GDP_Per_Capita != null &&
-      d.GDP_Per_Capita > 0 && d.Urban_Population_Pct >= 0 && d.Urban_Population_Pct <= 105
+      d.GDP_Per_Capita > 0 && d.Urban_Population_Pct >= 0 && d.Urban_Population_Pct <= 105 &&
+      (continent === 'all' || d.Continent === continent)
     );
 
     const svg = d3.select(`#${CID}`).append('svg').attr('width', w).attr('height', h);

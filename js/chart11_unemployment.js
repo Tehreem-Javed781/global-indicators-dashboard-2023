@@ -11,7 +11,12 @@
     clearContainer(CID);
     const { w, h } = getContainerDims(CID, 560);
 
-    const clean = data.filter(d => d.Unemployment_Rate != null && d.Unemployment_Rate > 0)
+    const clean = data.filter(d => 
+      d.Unemployment_Rate != null && 
+      d.Unemployment_Rate > 0 &&
+      d.Country && 
+      !/[^\x00-\x7F]/.test(d.Country)
+    )
       .sort((a, b) => b.Unemployment_Rate - a.Unemployment_Rate)
       .slice(0, 25);
 

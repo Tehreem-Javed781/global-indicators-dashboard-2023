@@ -12,18 +12,22 @@
     const M = { top: 20, right: 110, bottom: 40, left: 150 };
     const W = w - M.left - M.right;
 
-    const n       = +(document.getElementById('gdpbar-n')?.value || 20);
-    const metric  = document.getElementById('gdpbar-metric')?.value || 'GDP';
+    const continent = document.getElementById('gdpbar-continent')?.value || 'all';
+    const metric    = document.getElementById('gdpbar-metric')?.value || 'GDP';
     const metaMap = {
-      GDP:          { label: 'Total GDP (USD)',    fmt: v => '$' + fmt.bigNum(v) },
-      GDP_Per_Capita: { label: 'GDP per Capita (USD)', fmt: v => '$' + fmt.num(Math.round(v)) },
+      GDP:            { label: 'Total GDP (USD)',       fmt: v => '$' + fmt.bigNum(v) },
+      GDP_Per_Capita: { label: 'GDP per Capita (USD)',  fmt: v => '$' + fmt.num(Math.round(v)) },
     };
     const meta = metaMap[metric] || metaMap.GDP;
 
     const sorted = data
       .filter(d => d[metric] != null && d[metric] > 0)
+      .filter(d => continent === 'all' || d.Continent === continent)
       .sort((a, b) => b[metric] - a[metric])
-      .slice(0, n);
+      .slice(0, 20);
+
+    const n = sorted.length;
+    if (!n) return;
 
     const rowH = Math.min(30, Math.floor((h - M.top - M.bottom) / n));
     const H    = rowH * n;
@@ -97,6 +101,8 @@
     labels.transition().duration(700).delay((_, i) => i * 25 + 200)
       .attr('x', d => xScale(d[metric]) + 6)
       .attr('fill', '#aaa');
+
+    // Rank numbers removed — were overlapping country name labels
 
     // Tooltip
     bars.on('mousemove', function (event, d) {
