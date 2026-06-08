@@ -205,7 +205,9 @@ No npm/webpack needed. Everything loads from CDN + local files.
 Course: DSC327 – Data Visualization Techniques  
 Class: BDS 6  
 Due Date: 17-06-2026
+
 Members: Tehreem Javed (FA23-BDS-041)
+
          Harram Mansoor Khan (FA23-BDS-014)
 
 ---
