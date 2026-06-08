@@ -1,11 +1,11 @@
-# 🌍 Global Health Statistics Dashboard
+# Global Health Statistics Dashboard
 ### DSC327 – Data Visualization Techniques | BDS 6
 
 An interactive web-based dashboard built with **D3.js v7** exploring the Kaggle [World Data 2023](https://www.kaggle.com/datasets/nelgiriyewithana/countries-of-the-world-2023) dataset across **14 visualizations**.
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 global-health-viz/
@@ -53,7 +53,7 @@ global-health-viz/
 
 ---
 
-## ⚡ Quick Setup (5 Steps)
+## Quick Setup (5 Steps)
 
 ### Step 1 — Download the Dataset
 
@@ -120,7 +120,7 @@ These are **static matplotlib charts** for your report/documentation.
 **Option A – Direct file (simplest):**
 Just double-click `index.html` or drag it into Chrome/Firefox.
 
-> ⚠️ The choropleth map loads GeoJSON from GitHub CDN — internet connection required for that chart only. All other charts work fully offline.
+> The choropleth map loads GeoJSON from GitHub CDN — internet connection required for that chart only. All other charts work fully offline.
 
 **Option B – Local server (recommended for all features):**
 
@@ -143,7 +143,7 @@ Using VS Code:
 
 ---
 
-## 📊 Visualizations (14 Charts)
+## Visualizations (14 Charts)
 
 | # | Chart | Type | Key Interaction |
 |---|-------|------|----------------|
@@ -164,7 +164,7 @@ Using VS Code:
 
 ---
 
-## 🎨 Design Decisions
+## Design Decisions
 
 - **Dark theme** (`#080a0f` base) for reduced eye strain and modern aesthetic
 - **D3.js v7** for all interactive visualizations
@@ -175,7 +175,7 @@ Using VS Code:
 
 ---
 
-## 🛠 Troubleshooting
+## Troubleshooting
 
 | Problem | Solution |
 |---------|----------|
@@ -188,7 +188,7 @@ Using VS Code:
 
 ---
 
-## 📦 Dependencies
+## Dependencies
 
 | Library | Version | CDN |
 |---------|---------|-----|
@@ -200,15 +200,17 @@ No npm/webpack needed. Everything loads from CDN + local files.
 
 ---
 
-## 👥 Team
+## Team
 
 Course: DSC327 – Data Visualization Techniques  
 Class: BDS 6  
 Due Date: 17-06-2026
+Members: Tehreem Javed (FA23-BDS-041)
+         Harram Mansoor Khan (FA23-BDS-014)
 
 ---
 
-## 📄 Dataset Citation
+## Dataset Citation
 
 Giriyewithana, N. (2023). *Countries of the World 2023*. Kaggle.  
 https://www.kaggle.com/datasets/nelgiriyewithana/countries-of-the-world-2023
